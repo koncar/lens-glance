@@ -2,6 +2,10 @@
 
 What changed in each version of this extension, newest first.
 
+## 0.5.1
+
+- Installs and loads in newer versions of Lens again, which come with zod 4: installing there failed with "lens-glance@0.0.0-stage was published without its built entrypoint". Older versions of Lens keep working.
+
 ## 0.5.0
 
 - **Import from Grafana…**, from the menu of a cluster's **Dashboards** or of the library's `grafana` folder in the navigator, or the command **Dashboards: Import from Grafana**: the Grafana dashboards found in the cluster, made into Lens dashboards in the `grafana` folder of the library, in a folder for each of Grafana's. Pick which, and dashboards imported before are replaced only once you confirm.

@@ -32,6 +32,9 @@ const isHostProvided = (specifier) =>
 const hostProvidedModulesPlugin = {
   name: "host-provided-modules",
   setup: (build) => {
+    // Perses's schemas are written for zod 3 and import it as "zod", which newer Lens builds serve
+    // as zod 4. Every Lens serves the zod 3 API as "zod/v3", so that is what they get.
+    build.onResolve({ filter: /^zod$/ }, () => ({ path: "zod/v3", external: true }));
     build.onResolve({ filter: /^[^./]/ }, (args) => (isHostProvided(args.path) ? { path: args.path, external: true } : null));
   },
 };

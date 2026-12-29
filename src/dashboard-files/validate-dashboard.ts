@@ -1,6 +1,6 @@
 import type { DashboardResource } from "@perses-dev/core";
 import { panelDefinitionSchema, variableDefinitionSchema } from "@perses-dev/spec";
-import { z } from "zod";
+import { z } from "zod/v3";
 
 export const panelPluginKinds = ["TimeSeriesChart", "StatChart", "GaugeChart", "BarChart", "Table", "Markdown"];
 export const queryPluginKind = "PrometheusTimeSeriesQuery";
